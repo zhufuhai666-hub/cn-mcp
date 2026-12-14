@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 编译
+        run: npm run build
+
+      - name: 单元测试（人民币大写）
+        run: npm run unit
+
+      # 冒烟测试会调用真实公开接口，遇网络抖动不应卡住 PR 合并
+      - name: 冒烟测试（10 个工具真实调用）
+        run: npm run smoke
+        continue-on-error: true
