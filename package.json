@@ -1,0 +1,43 @@
+{
+  "name": "cn-mcp",
+  "version": "0.1.0",
+  "description": "中文场景 MCP 工具集：天气、汇率、IP 归属地、节假日、诗词，一条 npx 命令接入 Claude / Cursor 等客户端",
+  "type": "module",
+  "bin": {
+    "cn-mcp": "dist/src/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "dev": "tsx src/index.ts",
+    "smoke": "node dist/test/smoke.js",
+    "test": "npm run build && npm run smoke"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "chinese",
+    "weather",
+    "exchange-rate",
+    "holiday",
+    "llm",
+    "claude",
+    "cursor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
