@@ -1,0 +1,51 @@
+name: Bug 报告
+description: 某个工具报错、超时，或者返回的数据明显不对
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量把**工具名**和**调用参数**写清楚，方便复现。
+
+  - type: input
+    id: tool
+    attributes:
+      label: 出问题的工具
+      placeholder: 例如 weather / holiday / rmb_uppercase
+    validations:
+      required: true
+
+  - type: textarea
+    id: call
+    attributes:
+      label: 调用参数
+      description: 填你传给工具的参数
+      placeholder: |
+        { "city": "北京", "days": 3 }
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果（报错信息请完整粘贴）
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: 操作系统、Node 版本、使用的客户端（Claude Desktop / Cursor / 其他）
+      placeholder: Windows 11, Node 20.11, Claude Desktop
+    validations:
+      required: false

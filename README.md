@@ -1,6 +1,8 @@
 # cn-mcp · 中文场景 MCP 工具集
 
 [![npm](https://img.shields.io/npm/v/cn-mcp.svg)](https://www.npmjs.com/package/cn-mcp)
+[![npm downloads](https://img.shields.io/npm/dm/cn-mcp.svg)](https://www.npmjs.com/package/cn-mcp)
+[![GitHub stars](https://img.shields.io/github/stars/zhufuhai666-hub/cn-mcp.svg)](https://github.com/zhufuhai666-hub/cn-mcp/stargazers)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

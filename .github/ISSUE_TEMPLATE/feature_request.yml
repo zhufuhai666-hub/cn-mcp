@@ -1,0 +1,35 @@
+name: 功能建议
+description: 想要新的中文场景工具，或者改进现有工具
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在什么情况下需要这个功能？AI 助手要帮你做什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的工具或改进
+      description: 工具名、输入参数、期望输出，越具体越好
+    validations:
+      required: true
+
+  - type: input
+    id: datasource
+    attributes:
+      label: 可用的数据源（可选）
+      description: 如果知道免费的公开接口，请填在这里
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: 你是否愿意提交 PR
+      options:
+        - label: 愿意，我可以按 CONTRIBUTING.md 提交实现
