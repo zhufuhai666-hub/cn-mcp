@@ -6,9 +6,15 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> 让 Claude、Cursor、Cherry Studio 等 AI 客户端一句话查天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历和古诗词。
+> 面向中文场景的 MCP 服务：开箱即用，无需额外 API Key。
+
+天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历、古诗词、金句、拼音、人民币大写，10 个工具覆盖中文用户高频需求，`npx -y cn-mcp` 一条命令接入。
+
+适配客户端：Claude Desktop、Claude Code、Cursor、Cherry Studio、Chatbox、Cline、Continue 等支持 stdio 的 MCP 客户端，Open WebUI 可经 mcpo 桥接。
 
 ![cn-mcp 演示：在 AI 客户端里查天气、节假日和人民币大写](docs/demo.gif)
+
+> **依赖与风险说明**：天气、空气质量、汇率、IP 归属地、节假日、诗词、金句依赖第三方免费公共接口，可用性随外部服务波动；农历、拼音、人民币大写为本地计算，断网也能用。本服务不收集、不存储任何用户数据。
 
 ## 为什么做这个
 
@@ -39,6 +45,7 @@ MCP（Model Context Protocol）生态里的工具以英文场景为主，中文�
 ### 前提
 
 - Node.js >= 18（`node -v` 检查）
+- 任何支持 MCP 的客户端，添加一个 stdio 服务即可：命令 `npx`，参数 `-y cn-mcp`
 
 ### Claude Desktop
 
