@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fetchJson } from "../http.js";
 import { cached } from "../cache.js";
+import { geocode, formatPlace } from "../geo.js";
 
 // WMO 天气代码 → 中文描述（Open-Meteo 使用 WMO 标准）
 const WMO_TEXT: Record<number, string> = {
@@ -18,16 +19,6 @@ const WMO_TEXT: Record<number, string> = {
 };
 
 const WEEK_CN = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-
-interface GeoResponse {
-  results?: Array<{
-    name: string;
-    latitude: number;
-    longitude: number;
-    country?: string;
-    admin1?: string;
-  }>;
-}
 
 interface ForecastResponse {
   current?: {
@@ -50,24 +41,6 @@ export const weatherSchema = {
   days: z.number().int().min(1).max(7).optional().describe("预报天数，1-7 天，默认 3 天"),
 };
 
-// 用 Open-Meteo 地理编码接口把城市名转成经纬度，结果缓存一天
-async function geocode(city: string) {
-  const geo = await cached(`geo:${city}`, 24 * 3600_000, () =>
-    fetchJson<GeoResponse>(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=zh&format=json`,
-    ),
-  );
-  const place = geo.results?.[0];
-  if (!place) throw new Error(`没有找到城市「${city}」，换个常见写法试试，例如「北京」「上海」「杭州」`);
-  return {
-    name: place.name,
-    latitude: place.latitude,
-    longitude: place.longitude,
-    country: place.country ?? "",
-    admin1: place.admin1 ?? "",
-  };
-}
-
 // 查询实时天气 + 未来几天预报
 export async function weather(args: { city: string; days?: number }): Promise<string> {
   const days = args.days ?? 3;
@@ -82,8 +55,7 @@ export async function weather(args: { city: string; days?: number }): Promise<st
     ),
   );
 
-  const location = [place.country, place.admin1, place.name].filter(Boolean).join(" · ");
-  const lines = [`📍 ${location}`, ""];
+  const lines = [`📍 ${formatPlace(place)}`, ""];
 
   const cur = forecast.current;
   if (cur) {

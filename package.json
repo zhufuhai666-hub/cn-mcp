@@ -1,7 +1,7 @@
 {
   "name": "cn-mcp",
-  "version": "0.1.0",
-  "description": "中文场景 MCP 工具集：天气、汇率、IP 归属地、节假日、诗词，一条 npx 命令接入 Claude / Cursor 等客户端",
+  "version": "0.2.0",
+  "description": "中文场景 MCP 工具集：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写，一条 npx 命令接入 Claude / Cursor 等客户端",
   "type": "module",
   "bin": {
     "cn-mcp": "dist/src/index.js"
@@ -17,15 +17,20 @@
     "start": "node dist/src/index.js",
     "dev": "tsx src/index.ts",
     "smoke": "node dist/test/smoke.js",
-    "test": "npm run build && npm run smoke"
+    "unit": "node --test dist/test/rmb.test.js",
+    "test": "npm run build && npm run smoke && npm run unit"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
     "chinese",
     "weather",
+    "aqi",
     "exchange-rate",
     "holiday",
+    "lunar",
+    "almanac",
+    "pinyin",
     "llm",
     "claude",
     "cursor"
@@ -33,6 +38,8 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "lunar-javascript": "^1.7.9",
+    "pinyin-pro": "^3.29.5",
     "zod": "^3.24.1"
   },
   "devDependencies": {

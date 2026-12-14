@@ -3,12 +3,17 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { weather, weatherSchema } from "./tools/weather.js";
+import { airQuality, aqiSchema } from "./tools/aqi.js";
 import { exchangeRate, exchangeSchema } from "./tools/exchange.js";
 import { ipLocation, ipSchema } from "./tools/ip.js";
 import { holiday, holidaySchema } from "./tools/holiday.js";
+import { lunarDate, lunarSchema } from "./tools/lunar.js";
 import { poetry, poetrySchema } from "./tools/poetry.js";
+import { hitokoto, hitokotoSchema } from "./tools/hitokoto.js";
+import { toPinyin, pinyinSchema } from "./tools/pinyin.js";
+import { rmb, rmbSchema } from "./tools/rmb.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 // 统一包裹工具调用：异常转成 MCP 错误结果，单工具出错不影响整个服务
 async function runTool(fn: () => Promise<string>) {
@@ -24,7 +29,8 @@ async function runTool(fn: () => Promise<string>) {
 const server = new McpServer({
   name: "cn-mcp",
   version: VERSION,
-  description: "cn-mcp 提供中文场景常用的工具：天气、汇率、IP 归属地、节假日、诗词。",
+  description:
+    "cn-mcp 提供中文场景常用的 10 个工具：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写。",
 });
 
 server.registerTool(
@@ -36,6 +42,17 @@ server.registerTool(
     inputSchema: weatherSchema,
   },
   async (args) => runTool(() => weather(args)),
+);
+
+server.registerTool(
+  "air_quality",
+  {
+    title: "空气质量",
+    description:
+      "查询城市实时空气质量指数（AQI）与主要污染物浓度，包括 PM2.5、PM10、臭氧、二氧化氮等。数据来自 Open-Meteo，无需 API Key。",
+    inputSchema: aqiSchema,
+  },
+  async (args) => runTool(() => airQuality(args)),
 );
 
 server.registerTool(
@@ -70,6 +87,17 @@ server.registerTool(
 );
 
 server.registerTool(
+  "lunar_date",
+  {
+    title: "农历黄历",
+    description:
+      "查询公历日期对应的农历日期、生肖、节气、节日和宜忌，例如 2026-12-15 → 丙午年冬月初七。本地计算，无需联网。",
+    inputSchema: lunarSchema,
+  },
+  async (args) => runTool(() => lunarDate(args)),
+);
+
+server.registerTool(
   "poetry",
   {
     title: "今日诗词",
@@ -79,7 +107,40 @@ server.registerTool(
   async () => runTool(() => poetry()),
 );
 
+server.registerTool(
+  "hitokoto",
+  {
+    title: "金句一言",
+    description:
+      "随机返回一句金句、名言或台词，可按类型筛选（文学、诗词、哲学、影视、网易云等）。数据来自一言（hitokoto.cn）。",
+    inputSchema: hitokotoSchema,
+  },
+  async (args) => runTool(() => hitokoto(args)),
+);
+
+server.registerTool(
+  "pinyin",
+  {
+    title: "汉字转拼音",
+    description:
+      "把汉字转换成拼音，返回带声调、无声调和首字母三种结果，多音字按常用读音处理。本地计算，无需联网。",
+    inputSchema: pinyinSchema,
+  },
+  async (args) => runTool(() => toPinyin(args)),
+);
+
+server.registerTool(
+  "rmb_uppercase",
+  {
+    title: "人民币大写",
+    description:
+      "把数字金额转换成中文大写，用于发票、收据、合同等场景，例如 1234.56 → 壹仟贰佰叁拾肆元伍角陆分。本地计算，无需联网。",
+    inputSchema: rmbSchema,
+  },
+  async (args) => runTool(() => rmb(args)),
+);
+
 // 用 stdio 传输启动服务，Claude Desktop / Cursor 等本地客户端都是这种方式
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error(`[cn-mcp] 服务已启动 v${VERSION}（stdio），共注册 5 个工具`);
+console.error(`[cn-mcp] 服务已启动 v${VERSION}（stdio），共注册 10 个工具`);

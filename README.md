@@ -4,25 +4,31 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> 让 Claude、Cursor、Cherry Studio 等 AI 客户端一句话查天气、汇率、IP 归属地、法定节假日和古诗词。
+> 让 Claude、Cursor、Cherry Studio 等 AI 客户端一句话查天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历和古诗词。
 
 ## 为什么做这个
 
-MCP（Model Context Protocol）生态里的工具以英文场景为主，中文用户的高频需求——**法定节假日与调休**、**人民币汇率**、**中文诗词**——缺少开箱即用的实现。cn-mcp 的目标是：
+MCP（Model Context Protocol）生态里的工具以英文场景为主，中文用户的高频需求——**法定节假日与调休**、**农历黄历**、**人民币大写**、**汉字拼音**——缺少开箱即用的实现。cn-mcp 的目标是：
 
 - **零配置**：全部使用免费公开数据源，不需要申请 API Key；
 - **中文优先**：工具描述、返回内容、错误提示都是中文，模型和用户都容易理解；
-- **一条命令**：`npx -y cn-mcp` 即可接入，不需要 clone 代码。
+- **一条命令**：`npx -y cn-mcp` 即可接入，不需要 clone 代码；
+- **能本地算的就不联网**：拼音、农历、人民币大写都是本地计算，断网也能用。
 
-## 工具列表
+## 工具列表（10 个）
 
 | 工具 | 说明 | 数据源 | 需要 Key |
 | --- | --- | --- | --- |
 | `weather` | 实时天气 + 未来 1~7 天预报，中国城市直接写中文名 | [Open-Meteo](https://open-meteo.com) | 否 |
+| `air_quality` | 实时空气质量 AQI 与 PM2.5、PM10、臭氧等浓度 | [Open-Meteo](https://open-meteo.com) | 否 |
 | `exchange_rate` | 实时汇率换算，默认人民币基准，三数据源自动切换 | exchangerate-api / 欧洲央行 / currency-api | 否 |
 | `ip_location` | IPv4 / IPv6 归属地：国家、省市、运营商、时区 | [ip-api.com](https://ip-api.com) | 否 |
 | `holiday` | 中国法定节假日与调休安排：哪天放假、哪天补班 | [timor.tech](https://timor.tech) | 否 |
-| `poetry` | 随机一句中国古诗词及出处，接口不可用时本地兜底 | [今日诗词](https://www.jinrishici.com) | 否 |
+| `lunar_date` | 公历转农历：生肖、节气、节日、宜忌（本地计算） | lunar-javascript | 否 |
+| `poetry` | 随机一句中国古诗词及出处，接口挂了本地兜底 | [今日诗词](https://www.jinrishici.com) | 否 |
+| `hitokoto` | 随机金句 / 名言 / 台词，可按类型筛选 | [一言](https://hitokoto.cn) | 否 |
+| `pinyin` | 汉字转拼音：带声调、无声调、首字母（本地计算） | pinyin-pro | 否 |
+| `rmb_uppercase` | 人民币金额转中文大写，如 1234.56 → 壹仟贰佰叁拾肆元伍角陆分 | 本地计算 | 否 |
 
 ## 快速开始
 
@@ -60,33 +66,42 @@ Cherry Studio、Cline、Continue 等客户端都支持「命令 + 参数」方�
 
 ```text
 📍 中国 · 北京市 · 北京
-
-当前：多云，-10°C，湿度 47%，风速 6.8 km/h
-
+当前：多云，-10°C，湿度 48%，风速 6.6 km/h
 未来 3 天：
   12-15 周二  阴  -12~-3°C，降水概率 0%
-  12-16 周三  阴  -10~-1°C，降水概率 0%
-  12-17 周四  多云  -8~3°C，降水概率 0%
+  ...
 ```
 
 ```text
-💱 基准货币：CNY
-更新时间：2026-12-13
+📍 中国 · 上海市 · 上海
+空气质量：AQI 64（良）
+PM2.5：25.3 μg/m³
+PM10：30.6 μg/m³
+```
 
-  1 CNY = 0.1497 USD    100 CNY = 14.97 USD
-  1 CNY = 24.1253 JPY    100 CNY = 2412.53 JPY
-  1 CNY = 0.1388 EUR    100 CNY = 13.88 EUR
+```text
+公历：2026-12-15 周二
+农历：丙午年（马）冬月初七
+宜：沐浴、冠笄、补垣、塞穴、裁衣、修造
+忌：移徙、入宅、嫁娶、祈福、开光、掘井
+```
+
+```text
+原文：重庆银行
+带声调：chóng qìng yín háng
+不带声调：chong qing yin hang
+首字母：CQYH
+```
+
+```text
+小写：1234.56
+大写：壹仟贰佰叁拾肆元伍角陆分
 ```
 
 ```text
 🗓️ 2026 年节假日安排
-
-放假（33 天）：
-  2026-01-01 周四  元旦（三倍工资）
-  ...
-调休上班（6 天）：
-  2026-01-04 周日  元旦后补班
-  ...
+  放假（33 天）：2026-01-01 周四 元旦（三倍工资）…
+  调休上班（6 天）：2026-01-04 周日 元旦后补班…
 ```
 
 ## 本地开发
@@ -96,7 +111,7 @@ git clone https://github.com/<your-name>/cn-mcp.git
 cd cn-mcp
 npm install
 npm run build
-npm test        # 以真实 MCP 客户端身份调用全部工具，验证返回
+npm test        # 冒烟测试（真实 MCP 客户端调用 10 个工具）+ 人民币大写单测
 ```
 
 调试单个工具：
@@ -107,18 +122,19 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 
 ## 数据源与免责说明
 
-- 天气：Open-Meteo，全球免费开放，无需 Key；
+- 天气 / 空气质量：Open-Meteo，全球免费开放，无需 Key；
 - 汇率：优先 exchangerate-api，失败自动切到欧洲央行（frankfurter）或开源 currency-api，汇率为**每日参考价**，不构成交易建议；
 - IP 归属地：ip-api.com 免费版，限 **45 次/分钟**，仅支持 http；
 - 节假日：timor.tech 公开接口，以国务院办公厅正式通知为准；
-- 诗词：今日诗词 API，失败时使用内置诗句兜底。
+- 诗词 / 金句：今日诗词、一言 API，失败时使用内置内容兜底；
+- 农历 / 拼音 / 人民币大写：本地库计算（lunar-javascript、pinyin-pro），不联网。
 
 ## Roadmap
 
-- [x] 5 个中文场景工具
-- [ ] 补齐到 10 个工具（快递查询、名言、农历/黄历、微博热搜、单位换算……）
+- [x] 10 个中文场景工具
 - [ ] 支持 Streamable HTTP 远程部署
 - [ ] 配套 `mcp-doctor`：检查 MCP 服务器配置、性能与兼容性
+- [ ] 英文文档完善
 
 ## Contributing
 
@@ -132,7 +148,7 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 
 ## English
 
-**cn-mcp** is a collection of China-focused MCP tools for AI assistants: weather, exchange rates, IP geolocation, Chinese public holidays, and classical poetry. All tools use free public data sources and require no API keys.
+**cn-mcp** is a collection of China-focused MCP tools for AI assistants: weather, air quality, exchange rates, IP geolocation, Chinese public holidays, lunar calendar, classical poetry, quotes, pinyin, and RMB uppercase conversion. All tools use free public data sources and require no API keys.
 
 ```json
 {

@@ -9,10 +9,15 @@ interface Call {
 
 const CALLS: Call[] = [
   { name: "weather", args: { city: "北京", days: 3 } },
+  { name: "air_quality", args: { city: "上海" } },
   { name: "exchange_rate", args: { base: "CNY", symbols: ["USD", "JPY", "EUR"] } },
   { name: "ip_location", args: { ip: "8.8.8.8" } },
   { name: "holiday", args: { year: 2026 } },
+  { name: "lunar_date", args: { date: "2026-12-15" } },
   { name: "poetry", args: {} },
+  { name: "hitokoto", args: { category: "诗词" } },
+  { name: "pinyin", args: { text: "重庆银行" } },
+  { name: "rmb_uppercase", args: { amount: "1234.56" } },
 ];
 
 // 给单次调用加超时，避免某个接口卡住导致测试一直挂着
