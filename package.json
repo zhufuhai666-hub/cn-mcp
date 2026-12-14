@@ -2,6 +2,15 @@
   "name": "cn-mcp",
   "version": "0.2.0",
   "description": "中文场景 MCP 工具集：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写，一条 npx 命令接入 Claude / Cursor 等客户端",
+  "author": "zhufuhai666-hub",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhufuhai666-hub/cn-mcp.git"
+  },
+  "homepage": "https://github.com/zhufuhai666-hub/cn-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/zhufuhai666-hub/cn-mcp/issues"
+  },
   "type": "module",
   "bin": {
     "cn-mcp": "dist/src/index.js"
