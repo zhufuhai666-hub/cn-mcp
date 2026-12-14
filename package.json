@@ -27,7 +27,8 @@
     "dev": "tsx src/index.ts",
     "smoke": "node dist/test/smoke.js",
     "unit": "node --test dist/test/rmb.test.js",
-    "test": "npm run build && npm run smoke && npm run unit"
+    "test": "npm run build && npm run smoke && npm run unit",
+    "prepare": "npm run build"
   },
   "keywords": [
     "mcp",
