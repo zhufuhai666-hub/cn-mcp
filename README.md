@@ -144,8 +144,12 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 
 - [x] 10 个中文场景工具
 - [ ] 支持 Streamable HTTP 远程部署
-- [ ] 配套 `mcp-doctor`：检查 MCP 服务器配置、性能与兼容性
+- [x] 配套 [cn-mcp-doctor](https://github.com/zhufuhai666-hub/cn-mcp-doctor)：检查 MCP 配置为什么起不来
 - [ ] 英文文档完善
+
+## 相关工具
+
+- [cn-mcp-doctor](https://github.com/zhufuhai666-hub/cn-mcp-doctor)：中文 MCP 配置体检工具。装不上、起不来、改完不生效时，先在终端跑 `npx -y cn-mcp-doctor`，它会告诉你 JSON 哪一行写错、命令是否在 PATH 里、握手是否成功。和 cn-mcp 配合使用：先体检配置，再用工具。
 
 ## Contributing
 
