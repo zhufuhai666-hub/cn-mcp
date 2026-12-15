@@ -74,6 +74,16 @@ Cherry Studio、Cline、Continue 等客户端都支持「命令 + 参数」方�
 - 命令：`npx`
 - 参数：`-y cn-mcp`
 
+### 国内网络：下载慢或失败怎么办
+
+`npx -y cn-mcp` 卡在下载、或报 `ETIMEDOUT` / `ECONNRESET`，通常是 npm 官方源连不上，换国内镜像再试：
+
+```bash
+npm config set registry https://registry.npmmirror.com
+```
+
+公司代理环境可先设置 `HTTPS_PROXY`；仍然不行就 `git clone` 仓库后 `npm install && npm run build`，把客户端里的命令改成 `node`、参数改成 `dist/src/index.js` 的绝对路径。
+
 ## 示例输出
 
 ```text
