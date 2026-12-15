@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-16/server.schema.json",
   "name": "io.github.zhufuhai666-hub/cn-mcp",
-  "description": "中文场景 MCP 工具集：天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历、古诗词、金句、拼音、人民币大写，10 个工具，无需 API Key",
+  "description": "China data MCP: holidays, lunar calendar, RMB uppercase, pinyin, weather, FX, no API keys",
   "repository": {
     "url": "https://github.com/zhufuhai666-hub/cn-mcp",
     "source": "github"
   },
-  "version": "0.2.1",
+  "version": "0.2.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "cn-mcp",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "transport": {
         "type": "stdio"
       }

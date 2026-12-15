@@ -1,4 +1,4 @@
-# cn-mcp · 中文场景 MCP 工具集
+# cn-mcp · China data tools for AI assistants
 
 [![npm](https://img.shields.io/npm/v/cn-mcp.svg)](https://www.npmjs.com/package/cn-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/cn-mcp.svg)](https://www.npmjs.com/package/cn-mcp)
@@ -7,7 +7,71 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Glama MCP server](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp)
 
-> 面向中文场景的 MCP 服务：开箱即用，无需额外 API Key。
+China-specific data for any MCP client: **public holidays and make-up workdays, lunar calendar & almanac, RMB uppercase, pinyin, weather and air quality for Chinese cities, CNY exchange rates, IP geolocation** — free public data, **no API keys, no sign-up**.
+
+```json
+{
+  "mcpServers": {
+    "cn-mcp": { "command": "npx", "args": ["-y", "cn-mcp"] }
+  }
+}
+```
+
+Works with Claude Desktop, Claude Code, Cursor, Cline, Continue, Cherry Studio and any client that speaks stdio MCP (Open WebUI via mcpo). Node.js >= 18.
+
+## What you can ask
+
+- "Is 2027-05-01 a holiday in China? Which weekends are make-up workdays?"
+- "Convert 1234.56 CNY to USD, and give the amount in uppercase Chinese for a receipt."
+- "What is the lunar date for 2026-12-15? Is it a good day to move house?"
+- "Weather and air quality in Shanghai next week — write the answer in English."
+
+## Tools
+
+| Tool | Description | Key required |
+| --- | --- | --- |
+| `holiday` | China's statutory holidays and make-up workdays: which days are off, which weekends are worked | No |
+| `lunar_date` | Gregorian → Chinese lunar date: zodiac, solar terms, festivals, auspicious / inauspicious activities (local) | No |
+| `rmb_uppercase` | RMB amount → uppercase Chinese, e.g. 1234.56 → 壹仟贰佰叁拾肆元伍角陆分 (local) | No |
+| `pinyin` | Chinese characters → pinyin with / without tones, initials (local) | No |
+| `weather` | Current weather + 1–7 day forecast for any city, Chinese city names accepted | No |
+| `air_quality` | AQI, PM2.5, PM10, ozone and other pollutants | No |
+| `exchange_rate` | FX rates with CNY as the default base, three fallback providers | No |
+| `ip_location` | IPv4 / IPv6 geolocation: country, province / city, ISP, timezone | No |
+| `poetry` | Random classical Chinese poem with source, built-in fallback | No |
+| `hitokoto` | Random quote / movie line / lyric, filterable by category | No |
+
+## Why another MCP server?
+
+Most MCP servers are built for English-language workflows. China's data breaks generic tools in specific ways: public holidays move with annual State Council notices and include **make-up workdays**; dates map to a **lunar calendar** with solar terms and almanac rules; official amounts use **uppercase Chinese numerals**. cn-mcp packages that logic once, with Chinese and English descriptions, so any AI client can answer these questions without scraping Chinese government sites or guessing.
+
+## Notes
+
+- Data comes from free public APIs (Open-Meteo, ip-api, timor.tech, exchangerate-api / ECB / currency-api); availability follows the upstream service.
+- Exchange rates are daily reference rates, not trading advice. The free ip-api tier is limited to 45 requests per minute.
+- Everything that can be computed locally — lunar calendar, pinyin, RMB uppercase — works offline.
+- If `npx -y cn-mcp` stalls in China, switch the registry first: `npm config set registry https://registry.npmmirror.com`.
+- Listed in the official MCP Registry as `io.github.zhufuhai666-hub/cn-mcp` and on [Glama](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp).
+
+## Development
+
+```bash
+git clone https://github.com/zhufuhai666-hub/cn-mcp.git
+cd cn-mcp
+npm install
+npm run build
+npm test        # smoke test (real MCP client, 10 tools) + RMB unit tests
+```
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+# 中文文档
+
+面向中文场景的 MCP 服务：开箱即用，无需额外 API Key。
 
 天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历、古诗词、金句、拼音、人民币大写，10 个工具覆盖中文用户高频需求，`npx -y cn-mcp` 一条命令接入。
 
@@ -129,7 +193,7 @@ PM10：30.6 μg/m³
 ## 本地开发
 
 ```bash
-git clone https://github.com/<your-name>/cn-mcp.git
+git clone https://github.com/zhufuhai666-hub/cn-mcp.git
 cd cn-mcp
 npm install
 npm run build
@@ -154,9 +218,9 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 ## Roadmap
 
 - [x] 10 个中文场景工具
+- [x] 双语文档（英文在前，中文在后）
 - [ ] 支持 Streamable HTTP 远程部署
 - [x] 配套 [cn-mcp-doctor](https://github.com/zhufuhai666-hub/cn-mcp-doctor)：检查 MCP 配置为什么起不来
-- [ ] 英文文档完善
 
 ## 相关工具
 
@@ -165,21 +229,3 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 ## Contributing
 
 欢迎提 Issue 和 PR。新工具请附带至少一个边界用例（参数错误 / 接口超时），保证单个数据源故障不影响整体服务。
-
-## License
-
-[MIT](LICENSE)
-
----
-
-## English
-
-**cn-mcp** is a collection of China-focused MCP tools for AI assistants: weather, air quality, exchange rates, IP geolocation, Chinese public holidays, lunar calendar, classical poetry, quotes, pinyin, and RMB uppercase conversion. All tools use free public data sources and require no API keys.
-
-```json
-{
-  "mcpServers": {
-    "cn-mcp": { "command": "npx", "args": ["-y", "cn-mcp"] }
-  }
-}
-```

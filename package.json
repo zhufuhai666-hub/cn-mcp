@@ -1,8 +1,8 @@
 {
   "name": "cn-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "mcpName": "io.github.zhufuhai666-hub/cn-mcp",
-  "description": "中文场景 MCP 工具集：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写，一条 npx 命令接入 Claude / Cursor 等客户端",
+  "description": "China data MCP server: Chinese public holidays, lunar calendar, RMB uppercase, pinyin, weather, air quality, CNY exchange rates. 中文场景 MCP 工具集，npx -y cn-mcp 即用，无需 API Key",
   "author": "zhufuhai666-hub",
   "repository": {
     "type": "git",
@@ -34,14 +34,20 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "china",
+    "china-data",
     "chinese",
+    "chinese-holidays",
     "weather",
     "aqi",
     "exchange-rate",
     "holiday",
     "lunar",
+    "lunar-calendar",
     "almanac",
+    "rmb",
     "pinyin",
+    "geolocation",
     "llm",
     "claude",
     "cursor"
