@@ -5,6 +5,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/zhufuhai666-hub/cn-mcp.svg)](https://github.com/zhufuhai666-hub/cn-mcp/stargazers)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Glama MCP server](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp)
 
 > 面向中文场景的 MCP 服务：开箱即用，无需额外 API Key。
 

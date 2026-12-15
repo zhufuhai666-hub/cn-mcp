@@ -2,6 +2,7 @@
 // cn-mcp 服务入口：通过 stdio 提供一组中文场景常用的 MCP 工具
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { createRequire } from "node:module";
 import { weather, weatherSchema } from "./tools/weather.js";
 import { airQuality, aqiSchema } from "./tools/aqi.js";
 import { exchangeRate, exchangeSchema } from "./tools/exchange.js";
@@ -13,7 +14,9 @@ import { hitokoto, hitokotoSchema } from "./tools/hitokoto.js";
 import { toPinyin, pinyinSchema } from "./tools/pinyin.js";
 import { rmb, rmbSchema } from "./tools/rmb.js";
 
-const VERSION = "0.2.0";
+// 版本号直接从 package.json 读取，发版只改一处，避免代码和包版本不一致
+const require = createRequire(import.meta.url);
+const { version: VERSION } = require("../../package.json") as { version: string };
 
 // 统一包裹工具调用：异常转成 MCP 错误结果，单工具出错不影响整个服务
 async function runTool(fn: () => Promise<string>) {
