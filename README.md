@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Glama MCP server](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp)
 
-China-specific data for any MCP client: **public holidays and make-up workdays, lunar calendar & almanac, RMB uppercase, pinyin, weather and air quality for Chinese cities, CNY exchange rates, IP geolocation, and 10,800+ Chinese internet slang entries** — free public data, **no API keys, no sign-up**.
+China-specific data for any MCP client: **public holidays and make-up workdays, lunar calendar & almanac, RMB uppercase, pinyin, weather and air quality for Chinese cities, CNY exchange rates, IP geolocation, 10,800+ Chinese internet slang entries, and offline ID card / phone number validation** — free public data, **no API keys, no sign-up**.
 
 ```json
 {
@@ -44,6 +44,8 @@ Works with Claude Desktop, Claude Code, Cursor, Cline, Continue, Cherry Studio a
 | `hitokoto` | Random quote / movie line / lyric, filterable by category | No |
 | `slang_lookup` | Chinese internet slang lookup: meaning, origin, emotional tone, offense risk, English gloss (local, 10,800+ entries) | No |
 | `slang_explain` | Scan a Chinese sentence and explain every slang term in it (local) | No |
+| `id_card` | Validate a PRC ID number (GB 11643 checksum), extract birth date, gender, age and province / city (fully offline, nothing stored) | No |
+| `phone` | Validate an 11-digit mobile number, identify carrier / MVNO / IoT range, optional province lookup (set `lookup: false` to stay offline) | No |
 
 ### Chinese internet slang
 
@@ -60,6 +62,18 @@ $ slang_lookup 爱你老己
 
 The dictionary comes from the [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict) project (CC BY 4.0, by sky and 楠). Upstream meanings are drafted by its authors with AI; this project filters, orders and curates the head entries. If you redistribute the data, keep the attribution.
 
+### Chinese ID card & phone number
+
+Forms and customer-support bots get Chinese ID numbers and mobile numbers daily. `id_card` checks the GB 11643 checksum, converts 15-digit legacy numbers, and extracts birth date, gender, age and province / city without sending anything anywhere. `phone` checks format, tells 中国移动 / 中国联通 / 中国电信 / 中国广电 apart, flags MVNO, IoT and satellite ranges, and can look up the province online.
+
+```text
+$ id_card 11010519491231002X
+✅ 校验通过：11010519491231002X
+   出生日期：1949-12-31（76 周岁）
+   性别：女（顺序码 002，第 17 位 2 为偶数）
+   归属地：北京
+```
+
 ## Why another MCP server?
 
 Most MCP servers are built for English-language workflows. China's data breaks generic tools in specific ways: public holidays move with annual State Council notices and include **make-up workdays**; dates map to a **lunar calendar** with solar terms and almanac rules; official amounts use **uppercase Chinese numerals**. cn-mcp packages that logic once, with Chinese and English descriptions, so any AI client can answer these questions without scraping Chinese government sites or guessing.
@@ -69,6 +83,7 @@ Most MCP servers are built for English-language workflows. China's data breaks g
 - Data comes from free public APIs (Open-Meteo, ip-api, timor.tech, exchangerate-api / ECB / currency-api); availability follows the upstream service.
 - Exchange rates are daily reference rates, not trading advice. The free ip-api tier is limited to 45 requests per minute.
 - Everything that can be computed locally — lunar calendar, pinyin, RMB uppercase, the 10,800+ slang dictionary — works offline.
+- `id_card` never leaves your machine and nothing is stored; `phone` sends the number to a public lookup service only when `lookup` is true (the default).
 - If `npx -y cn-mcp` stalls in China, switch the registry first: `npm config set registry https://registry.npmmirror.com`.
 - Listed in the official MCP Registry as `io.github.zhufuhai666-hub/cn-mcp` and on [Glama](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp).
 
@@ -79,7 +94,7 @@ git clone https://github.com/zhufuhai666-hub/cn-mcp.git
 cd cn-mcp
 npm install
 npm run build
-npm test        # smoke test (real MCP client, 12 tools) + RMB and slang unit tests
+npm test        # smoke test (real MCP client, 14 tools) + RMB, slang, ID / phone unit tests
 ```
 
 ## License
@@ -92,13 +107,13 @@ npm test        # smoke test (real MCP client, 12 tools) + RMB and slang unit te
 
 面向中文场景的 MCP 服务：开箱即用，无需额外 API Key。
 
-天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历、古诗词、金句、拼音、人民币大写，加 1 万条网络热词，12 个工具覆盖中文用户高频需求，`npx -y cn-mcp` 一条命令接入。
+天气、空气质量、汇率、IP 归属地、法定节假日、农历黄历、古诗词、金句、拼音、人民币大写、1 万条网络热词，再加身份证、手机号校验，14 个工具覆盖中文用户高频需求，`npx -y cn-mcp` 一条命令接入。
 
 适配客户端：Claude Desktop、Claude Code、Cursor、Cherry Studio、Chatbox、Cline、Continue 等支持 stdio 的 MCP 客户端，Open WebUI 可经 mcpo 桥接。
 
 ![cn-mcp 演示：在 AI 客户端里查天气、节假日和人民币大写](docs/demo.gif)
 
-> **依赖与风险说明**：天气、空气质量、汇率、IP 归属地、节假日、诗词、金句依赖第三方免费公共接口，可用性随外部服务波动；农历、拼音、人民币大写为本地计算，断网也能用。本服务不收集、不存储任何用户数据。
+> **依赖与风险说明**：天气、空气质量、汇率、IP 归属地、节假日、诗词、金句、手机号归属地依赖第三方免费公共接口，可用性随外部服务波动；农历、拼音、人民币大写、身份证校验为本地计算，断网也能用。本服务不收集、不存储任何用户数据。
 
 ## 为什么做这个
 
@@ -109,7 +124,7 @@ MCP（Model Context Protocol）生态里的工具以英文场景为主，中文�
 - **一条命令**：`npx -y cn-mcp` 即可接入，不需要 clone 代码；
 - **能本地算的就不联网**：拼音、农历、人民币大写都是本地计算，断网也能用。
 
-## 工具列表（12 个）
+## 工具列表（14 个）
 
 | 工具 | 说明 | 数据源 | 需要 Key |
 | --- | --- | --- | --- |
@@ -125,6 +140,8 @@ MCP（Model Context Protocol）生态里的工具以英文场景为主，中文�
 | `rmb_uppercase` | 人民币金额转中文大写，如 1234.56 → 壹仟贰佰叁拾肆元伍角陆分 | 本地计算 | 否 |
 | `slang_lookup` | 网络热词速查：释义、出处、情感色彩、冒犯风险、英文翻译建议（本地 1 万+ 条） | 本地计算 | 否 |
 | `slang_explain` | 整句解释：从一句话里找出所有热词并逐个说明（本地计算） | 本地计算 | 否 |
+| `id_card` | 身份证校验与解析：GB 11643 校验位、出生日期、性别、周岁、省市（本地计算，不保存号码） | 本地计算 | 否 |
+| `phone` | 手机号校验：运营商、虚拟运营商 / 物联网 / 卫星号段，可选查归属地（`lookup: false` 完全离线） | 本地规则 + 360 归属地接口 | 否 |
 
 热词词条来自 [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict)（CC BY 4.0，作者：sky（出力）、楠（出token））。释义由上游作者用 AI 撰写，本项目只做筛选、排序和头部词条的人工精修；再分发时请保留署名。
 
@@ -208,6 +225,20 @@ PM10：30.6 μg/m³
 ```
 
 ```text
+✅ 校验通过：11010519491231002X
+   出生日期：1949-12-31（76 周岁）
+   性别：女（顺序码 002，第 17 位 2 为偶数）
+   归属地：北京
+```
+
+```text
+✅ 校验通过：13800138000
+   运营商：中国移动
+   号段类型：普通手机号
+   归属地：北京（在线查询）
+```
+
+```text
 🗓️ 2026 年节假日安排
   放假（33 天）：2026-01-01 周四 元旦（三倍工资）…
   调休上班（6 天）：2026-01-04 周日 元旦后补班…
@@ -220,7 +251,7 @@ git clone https://github.com/zhufuhai666-hub/cn-mcp.git
 cd cn-mcp
 npm install
 npm run build
-npm test        # 冒烟测试（真实 MCP 客户端调用 12 个工具）+ 人民币大写、热词单测
+npm test        # 冒烟测试（真实 MCP 客户端调用 14 个工具）+ 人民币大写、热词、身份证 / 手机号单测
 ```
 
 调试单个工具：
@@ -238,10 +269,12 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 - 诗词 / 金句：今日诗词、一言 API，失败时使用内置内容兜底；
 - 农历 / 拼音 / 人民币大写：本地库计算（lunar-javascript、pinyin-pro），不联网；
 - 网络热词：词条来自 chinese-meme-dict（CC BY 4.0），随包内置，查词不联网；新梗要等上游更新后重新导入。
+- 身份证：GB 11643 校验码规则 + 国家统计局行政区划代码，全部本地计算，不上传、不保存号码；
+- 手机号：运营商号段为公开整理，归属地查询走 360 公开接口（`cx.shouji.360.cn`），只有把 `lookup` 设为 true 时才发送号码。
 
 ## Roadmap
 
-- [x] 12 个中文场景工具（含 1 万条网络热词）
+- [x] 14 个中文场景工具（含 1 万条网络热词、身份证与手机号校验）
 - [x] 双语文档（英文在前，中文在后）
 - [ ] 支持 Streamable HTTP 远程部署
 - [x] 配套 [cn-mcp-doctor](https://github.com/zhufuhai666-hub/cn-mcp-doctor)：检查 MCP 配置为什么起不来
