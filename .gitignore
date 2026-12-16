@@ -5,3 +5,6 @@ dist/
 .env.*
 *.log
 coverage/
+
+# 内部笔记与分发文案不入库
+产出/
