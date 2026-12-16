@@ -18,6 +18,8 @@ const CALLS: Call[] = [
   { name: "hitokoto", args: { category: "诗词" } },
   { name: "pinyin", args: { text: "重庆银行" } },
   { name: "rmb_uppercase", args: { amount: "1234.56" } },
+  { name: "slang_lookup", args: { word: "爱你老己" } },
+  { name: "slang_explain", args: { text: "今天精神下班了，紫薯精又甩锅" } },
 ];
 
 // 给单次调用加超时，避免某个接口卡住导致测试一直挂着

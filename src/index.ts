@@ -13,6 +13,7 @@ import { poetry, poetrySchema } from "./tools/poetry.js";
 import { hitokoto, hitokotoSchema } from "./tools/hitokoto.js";
 import { toPinyin, pinyinSchema } from "./tools/pinyin.js";
 import { rmb, rmbSchema } from "./tools/rmb.js";
+import { registerSlangTools } from "./tools/slang.js";
 
 // 版本号直接从 package.json 读取，发版只改一处，避免代码和包版本不一致
 const require = createRequire(import.meta.url);
@@ -33,7 +34,7 @@ const server = new McpServer({
   name: "cn-mcp",
   version: VERSION,
   description:
-    "cn-mcp 提供中文场景常用的 10 个工具：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写。",
+    "cn-mcp 提供中文场景常用的 12 个工具：天气、空气质量、汇率、IP 归属地、节假日、农历黄历、诗词、金句、拼音、人民币大写，以及网络热词速查和整句解释。",
 });
 
 server.registerTool(
@@ -143,7 +144,10 @@ server.registerTool(
   async (args) => runTool(() => rmb(args)),
 );
 
+// 网络热词：10,800+ 条本地词库，查词和整句解释都不联网
+registerSlangTools(server);
+
 // 用 stdio 传输启动服务，Claude Desktop / Cursor 等本地客户端都是这种方式
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error(`[cn-mcp] 服务已启动 v${VERSION}（stdio），共注册 10 个工具`);
+console.error(`[cn-mcp] 服务已启动 v${VERSION}（stdio），共注册 12 个工具`);

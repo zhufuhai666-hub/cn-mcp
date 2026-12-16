@@ -1,8 +1,8 @@
 {
   "name": "cn-mcp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "mcpName": "io.github.zhufuhai666-hub/cn-mcp",
-  "description": "China data MCP server: Chinese public holidays, lunar calendar, RMB uppercase, pinyin, weather, air quality, CNY exchange rates. 中文场景 MCP 工具集，npx -y cn-mcp 即用，无需 API Key",
+  "description": "China data MCP server: Chinese public holidays, lunar calendar, RMB uppercase, pinyin, weather, air quality, CNY exchange rates, and 10,800+ Chinese internet slang entries. 中文场景 MCP 工具集，npx -y cn-mcp 即用，无需 API Key",
   "author": "zhufuhai666-hub",
   "repository": {
     "type": "git",
@@ -17,17 +17,18 @@
     "cn-mcp": "dist/src/index.js"
   },
   "files": [
-    "dist/src"
+    "dist/src",
+    "dist/data"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-data.mjs",
     "start": "node dist/src/index.js",
     "dev": "tsx src/index.ts",
     "smoke": "node dist/test/smoke.js",
-    "unit": "node --test dist/test/rmb.test.js",
+    "unit": "node --test dist/test/rmb.test.js dist/test/slang.test.js",
     "test": "npm run build && npm run smoke && npm run unit",
     "prepare": "npm run build"
   },
@@ -48,6 +49,10 @@
     "rmb",
     "pinyin",
     "geolocation",
+    "chinese-slang",
+    "slang",
+    "meme",
+    "dictionary",
     "llm",
     "claude",
     "cursor"
