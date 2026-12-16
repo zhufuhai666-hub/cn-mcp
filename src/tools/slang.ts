@@ -3,26 +3,30 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { CURATED } from "../data/curated.js";
-import { SLANG_ATTRIBUTION, SLANG_ENTRIES, SLANG_SOURCE, type SlangEntry } from "../data/slang.js";
+import { EXTRA_ATTRIBUTION, EXTRA_CURATED, EXTRA_ENTRIES } from "../data/extras.js";
+import { SLANG_ATTRIBUTION, SLANG_SOURCE, SLANG_ENTRIES, type SlangEntry } from "../data/slang.js";
 
 // 归一化：全角转半角、去首尾空格、转小写，保证「DeepSeek一下」和「deepseek一下」能对上
 const norm = (s: string): string => s.normalize("NFKC").trim().toLowerCase();
 
+// 人工补充词条排在前面：同一词以上人工精修版为准，其余交给上游词库
+const ALL_ENTRIES = [...EXTRA_ENTRIES, ...SLANG_ENTRIES];
+
 const INDEX = new Map<string, SlangEntry>();
-for (const entry of SLANG_ENTRIES) {
+for (const entry of ALL_ENTRIES) {
   const key = norm(entry.word);
   if (!INDEX.has(key)) INDEX.set(key, entry);
 }
 
 // 按词长倒序，整句解释时优先匹配更长的词（比如先认「精神下班」再认「下班」）
-const SORTED = [...SLANG_ENTRIES].sort((a, b) => b.word.length - a.word.length);
+const SORTED = [...ALL_ENTRIES].sort((a, b) => b.word.length - a.word.length);
 
-const FOOTER = `\n\n（词条来源：${SLANG_ATTRIBUTION} · ${SLANG_SOURCE}）`;
+const FOOTER = `\n\n（词条来源：${SLANG_ATTRIBUTION} · ${SLANG_SOURCE}；${EXTRA_ATTRIBUTION}）`;
 
 // 把一个词条排成给人看的文本；精修过的词条会多出情感、风险、英译和例句
 function describe(entry: SlangEntry, maxMeaning = 0): string {
   const lines: string[] = [`**${entry.word}**${entry.year ? `（${entry.year} 年）` : ""}`];
-  const extra = CURATED[norm(entry.word)];
+  const extra = EXTRA_CURATED[norm(entry.word)] ?? CURATED[norm(entry.word)];
   if (extra) {
     lines.push(`情感色彩：${extra.emotion}　冒犯风险：${extra.risk}`);
     lines.push(`英文翻译建议：${extra.en}`);
@@ -48,7 +52,7 @@ export function lookupSlang(word: string, limit = 5): LookupResult {
   const exact = INDEX.get(query);
   if (exact) return { found: true, text: describe(exact) + FOOTER };
 
-  const hits = SLANG_ENTRIES
+  const hits = ALL_ENTRIES
     .filter((entry) => {
       const w = norm(entry.word);
       return w.includes(query) || query.includes(w);
@@ -101,7 +105,7 @@ export function registerSlangTools(server: McpServer): void {
     {
       title: "中国网络热词速查",
       description:
-        "查一个中文网络热词、梗或网络缩写：释义、出处、情感色彩、冒犯风险和英文翻译建议。看到不认识的梗、刷到看不懂的评论、或外国朋友问“这是什么意思”时调用。查不到时会返回相近词条。",
+        "查一个中文网络热词、梗或网络缩写：释义、出处、情感色彩、冒犯风险和英文翻译建议。看到不认识的梗、刷到看不懂的评论、或外国朋友问“这是什么意思”时调用。查不到时会返回相近词条。词库 10,800+ 条，含 2026 年人工补充的 22 个热梗。",
       inputSchema: {
         word: z.string().min(1).describe("要查的词，比如：爱你老己、紫薯精、夯爆了"),
       },
@@ -135,7 +139,7 @@ export function registerSlangTools(server: McpServer): void {
         };
       }
       const blocks = hits.map((hit) => {
-        const extra = CURATED[norm(hit.word)];
+        const extra = EXTRA_CURATED[norm(hit.word)] ?? CURATED[norm(hit.word)];
         const lines = [`**${hit.word}**${hit.year ? `（${hit.year} 年）` : ""}`];
         if (extra) lines.push(`情感色彩：${extra.emotion}　冒犯风险：${extra.risk}　英译建议：${extra.en}`);
         const meaning = hit.meaning.length > 140 ? hit.meaning.slice(0, 140) + "…" : hit.meaning;

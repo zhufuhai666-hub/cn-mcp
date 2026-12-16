@@ -33,3 +33,17 @@ test("空输入不崩溃", () => {
   assert.equal(result.found, false);
   assert.ok(result.text.length > 0);
 });
+
+test("人工补充词条能查出，并带情感与出处", () => {
+  const result = lookupSlang("我了");
+  assert.equal(result.found, true);
+  assert.match(result.text, /震惊/);
+  assert.match(result.text, /梗百科/);
+});
+
+test("整句解释能认出人工补充词条", () => {
+  const hits = explainSlang("这波操作我了，他笑出老穷笑");
+  const words = hits.map((hit) => hit.word);
+  assert.ok(words.includes("我了"), `没认出「我了」，实际：${words.join("、")}`);
+  assert.ok(words.includes("老穷笑"), `没认出「老穷笑」，实际：${words.join("、")}`);
+});

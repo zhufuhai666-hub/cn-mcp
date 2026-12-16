@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Glama MCP server](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zhufuhai666-hub/cn-mcp)
 
-China-specific data for any MCP client: **public holidays and make-up workdays, lunar calendar & almanac, RMB uppercase, pinyin, weather and air quality for Chinese cities, CNY exchange rates, IP geolocation, 10,800+ Chinese internet slang entries, and offline ID card / phone number validation** — free public data, **no API keys, no sign-up**.
+China-specific data for any MCP client: **public holidays and make-up workdays, lunar calendar & almanac, RMB uppercase, pinyin, weather and air quality for Chinese cities, CNY exchange rates, IP geolocation, 10,800+ Chinese internet slang entries (plus 22 hand-curated 2026 memes), and offline ID card / phone number validation** — free public data, **no API keys, no sign-up**.
 
 ```json
 {
@@ -42,14 +42,14 @@ Works with Claude Desktop, Claude Code, Cursor, Cline, Continue, Cherry Studio a
 | `ip_location` | IPv4 / IPv6 geolocation: country, province / city, ISP, timezone | No |
 | `poetry` | Random classical Chinese poem with source, built-in fallback | No |
 | `hitokoto` | Random quote / movie line / lyric, filterable by category | No |
-| `slang_lookup` | Chinese internet slang lookup: meaning, origin, emotional tone, offense risk, English gloss (local, 10,800+ entries) | No |
+| `slang_lookup` | Chinese internet slang lookup: meaning, origin, emotional tone, offense risk, English gloss (local, 10,800+ entries + 22 curated) | No |
 | `slang_explain` | Scan a Chinese sentence and explain every slang term in it (local) | No |
 | `id_card` | Validate a PRC ID number (GB 11643 checksum), extract birth date, gender, age and province / city (fully offline, nothing stored) | No |
 | `phone` | Validate an 11-digit mobile number, identify carrier / MVNO / IoT range, optional province lookup (set `lookup: false` to stay offline) | No |
 
 ### Chinese internet slang
 
-Chinese comments and chat logs are full of slang that general models translate too literally. `slang_lookup` returns the meaning, origin, emotional tone, offense risk and an English gloss for a single term; `slang_explain` scans a whole sentence and returns every entry it recognizes. Both run fully offline against a 10,800+ entry dictionary.
+Chinese comments and chat logs are full of slang that general models translate too literally. `slang_lookup` returns the meaning, origin, emotional tone, offense risk and an English gloss for a single term; `slang_explain` scans a whole sentence and returns every entry it recognizes. Both run fully offline against a 10,800+ entry dictionary, topped up with 22 hand-curated 2026 memes.
 
 ```text
 $ slang_lookup 爱你老己
@@ -60,7 +60,7 @@ $ slang_lookup 爱你老己
 释义：把"爱你自己"读成"爱你老己"，谐音里带点土味...
 ```
 
-The dictionary comes from the [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict) project (CC BY 4.0, by sky and 楠). Upstream meanings are drafted by its authors with AI; this project filters, orders and curates the head entries. If you redistribute the data, keep the attribution.
+The dictionary comes from the [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict) project (CC BY 4.0, by sky and 楠). Upstream meanings are drafted by its authors with AI; this project filters, orders and curates the head entries. If you redistribute the data, keep the attribution. The 22 hand-curated 2026 memes are curated from the 十万个梗百科 series by @ageng777.
 
 ### Chinese ID card & phone number
 
@@ -138,12 +138,12 @@ MCP（Model Context Protocol）生态里的工具以英文场景为主，中文�
 | `hitokoto` | 随机金句 / 名言 / 台词，可按类型筛选 | [一言](https://hitokoto.cn) | 否 |
 | `pinyin` | 汉字转拼音：带声调、无声调、首字母（本地计算） | pinyin-pro | 否 |
 | `rmb_uppercase` | 人民币金额转中文大写，如 1234.56 → 壹仟贰佰叁拾肆元伍角陆分 | 本地计算 | 否 |
-| `slang_lookup` | 网络热词速查：释义、出处、情感色彩、冒犯风险、英文翻译建议（本地 1 万+ 条） | 本地计算 | 否 |
+| `slang_lookup` | 网络热词速查：释义、出处、情感色彩、冒犯风险、英文翻译建议（本地 1 万+ 条，另含 2026 年人工补充 22 条） | 本地计算 | 否 |
 | `slang_explain` | 整句解释：从一句话里找出所有热词并逐个说明（本地计算） | 本地计算 | 否 |
 | `id_card` | 身份证校验与解析：GB 11643 校验位、出生日期、性别、周岁、省市（本地计算，不保存号码） | 本地计算 | 否 |
 | `phone` | 手机号校验：运营商、虚拟运营商 / 物联网 / 卫星号段，可选查归属地（`lookup: false` 完全离线） | 本地规则 + 360 归属地接口 | 否 |
 
-热词词条来自 [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict)（CC BY 4.0，作者：sky（出力）、楠（出token））。释义由上游作者用 AI 撰写，本项目只做筛选、排序和头部词条的人工精修；再分发时请保留署名。
+热词词条来自 [chinese-meme-dict](https://github.com/re-skylar/chinese-meme-dict)（CC BY 4.0，作者：sky（出力）、楠（出token））。释义由上游作者用 AI 撰写，本项目只做筛选、排序和头部词条的人工精修；再分发时请保留署名。2026 年的 22 个补充词条整理自抖音「十万个梗百科」（@ageng777）。
 
 ## 快速开始
 
@@ -268,13 +268,13 @@ npm run dev     # 用 tsx 直接运行，配合 MCP Inspector 使用
 - 节假日：timor.tech 公开接口，以国务院办公厅正式通知为准；
 - 诗词 / 金句：今日诗词、一言 API，失败时使用内置内容兜底；
 - 农历 / 拼音 / 人民币大写：本地库计算（lunar-javascript、pinyin-pro），不联网；
-- 网络热词：词条来自 chinese-meme-dict（CC BY 4.0），随包内置，查词不联网；新梗要等上游更新后重新导入。
+- 网络热词：词条来自 chinese-meme-dict（CC BY 4.0），随包内置，查词不联网；新梗要等上游更新后重新导入；2026 年人工补充的 22 条单独存放（data/slang-extras.json），不会被同步覆盖。
 - 身份证：GB 11643 校验码规则 + 国家统计局行政区划代码，全部本地计算，不上传、不保存号码；
 - 手机号：运营商号段为公开整理，归属地查询走 360 公开接口（`cx.shouji.360.cn`），只有把 `lookup` 设为 true 时才发送号码。
 
 ## Roadmap
 
-- [x] 14 个中文场景工具（含 1 万条网络热词、身份证与手机号校验）
+- [x] 14 个中文场景工具（含 1 万条网络热词 + 2026 年人工补充 22 条、身份证与手机号校验）
 - [x] 双语文档（英文在前，中文在后）
 - [ ] 支持 Streamable HTTP 远程部署
 - [x] 配套 [cn-mcp-doctor](https://github.com/zhufuhai666-hub/cn-mcp-doctor)：检查 MCP 配置为什么起不来
